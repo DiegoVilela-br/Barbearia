@@ -18,12 +18,15 @@ document.querySelectorAll('.revelar').forEach((secao) => {
 // Número vazio = demonstração; com cliente real, entra o número aqui.
 const WHATSAPP_NUMERO = '';
 
+// Cartões de serviço levam ao agendamento em etapas, já com o serviço escolhido.
 document.querySelectorAll('.agendar').forEach((botao) => {
-    botao.addEventListener('click', () => {
-        const mensagem = `Olá! Vim pelo site da Navalha & Estilo e quero agendar: ${botao.dataset.servico}. Quais horários você tem?`;
-        const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
-        window.open(url, '_blank', 'noopener');
+  botao.addEventListener('click', () => {
+    const opcoes = document.querySelectorAll('#opcoes-servico .opcao');
+    opcoes.forEach((opcao) => {
+      if (opcao.textContent.startsWith(botao.dataset.servico)) opcao.click();
     });
+    document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+  });
 });
 
 // Horário de funcionamento: 0 = domingo ... 6 = sábado. null = fechado.
