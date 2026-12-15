@@ -25,3 +25,42 @@ document.querySelectorAll('.agendar').forEach((botao) => {
     window.open(url, '_blank', 'noopener');
   });
 });
+
+// Horário de funcionamento: 0 = domingo ... 6 = sábado. null = fechado.
+const HORARIOS = [
+  null,                 // domingo
+  null,                 // segunda
+  { abre: 9, fecha: 19 },
+  { abre: 9, fecha: 19 },
+  { abre: 9, fecha: 19 },
+  { abre: 9, fecha: 19 },
+  { abre: 8, fecha: 17 }, // sábado
+];
+const NOMES_DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+function atualizarStatus() {
+  const agora = new Date();
+  const hoje = HORARIOS[agora.getDay()];
+  const horaAtual = agora.getHours() + agora.getMinutes() / 60;
+  const status = document.getElementById('status-horario');
+
+  if (hoje && horaAtual >= hoje.abre && horaAtual < hoje.fecha) {
+    status.textContent = `Aberto agora · fecha às ${hoje.fecha}h`;
+    status.className = 'status aberto';
+    return;
+  }
+
+  // Fechado: procura o próximo dia de funcionamento.
+  for (let i = 0; i < 7; i++) {
+    const dia = HORARIOS[(agora.getDay() + i) % 7];
+    if (dia && (i > 0 || horaAtual < dia.abre)) {
+      const quando = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : NOMES_DIAS[(agora.getDay() + i) % 7];
+      status.textContent = `Fechado no momento · abre ${quando} às ${dia.abre}h`;
+      break;
+    }
+  }
+  status.className = 'status fechado';
+}
+
+atualizarStatus();
+setInterval(atualizarStatus, 60000);
