@@ -229,3 +229,15 @@ body {
 .resumo-total strong { color: var(--destaque); }
 .confirmar { border: none; cursor: pointer; font: inherit; width: 100%; }
 .confirmar:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Foto principal ---------- */
+.hero {
+  text-align: left;
+  padding: 96px 32px;
+  border-radius: 24px;
+  margin-top: 24px;
+  background:
+    linear-gradient(90deg, rgba(18, 16, 14, 0.92) 30%, rgba(18, 16, 14, 0.35) 70%, rgba(18, 16, 14, 0.1)),
+    url('../assets/images/hero.jpg') center right / cover no-repeat;
+}
+.hero p { max-width: 420px; }
