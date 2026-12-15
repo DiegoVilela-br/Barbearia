@@ -150,3 +150,43 @@ body {
   border-radius: 16px;
 }
 .mapa-rota { margin-top: 16px; }
+
+/* ---------- Avaliações ---------- */
+.avaliacoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.avaliacao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 24px;
+}
+.avaliacao .estrelas { color: var(--destaque); letter-spacing: 2px; margin: 0 0 8px; }
+.avaliacao p { color: var(--texto-suave); }
+.avaliacao .autor { color: var(--texto); font-weight: bold; }
+.nota { color: var(--texto-suave); font-size: 0.9rem; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+.whatsapp-flutuante:hover { transform: scale(1.08); }
+
+/* ---------- Compartilhar ---------- */
+.compartilhar { border: none; cursor: pointer; font: inherit; margin-bottom: 8px; }
+.compartilhar-status { min-height: 24px; color: #7bc47f; font-weight: bold; }
