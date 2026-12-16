@@ -262,3 +262,15 @@ body {
     font-size: 0.95rem;
   }
 }
+
+/* ---------- Respiro para o botão flutuante ---------- */
+.rodape { padding-bottom: 104px; }
+
+@media (max-width: 640px) {
+  .whatsapp-flutuante {
+    width: 52px;
+    height: 52px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
