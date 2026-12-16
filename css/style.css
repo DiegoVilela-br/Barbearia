@@ -241,3 +241,24 @@ body {
     url('../assets/images/hero.jpg') center right / cover no-repeat;
 }
 .hero p { max-width: 420px; }
+
+/* ---------- Cabeçalho no celular ---------- */
+@media (max-width: 640px) {
+  .topo {
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 10px;
+  }
+  .logo {
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  .menu {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .menu a {
+    padding: 10px 8px;
+    font-size: 0.95rem;
+  }
+}
