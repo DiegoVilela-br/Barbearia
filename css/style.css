@@ -274,3 +274,8 @@ body {
     bottom: 14px;
   }
 }
+
+/* ---------- Mapa não prende a rolagem ---------- */
+.mapa iframe { pointer-events: none; }
+.mapa.ativo iframe { pointer-events: auto; }
+.mapa { cursor: pointer; }

@@ -187,3 +187,8 @@ document.getElementById('confirmar').addEventListener('click', () => {
     const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
     window.open(url, '_blank', 'noopener');
 });
+
+// Mapa dorme até o toque, para não prender a rolagem da página.
+const mapa = document.querySelector('.mapa');
+mapa.addEventListener('click', () => mapa.classList.add('ativo'));
+mapa.addEventListener('mouseleave', () => mapa.classList.remove('ativo'));
