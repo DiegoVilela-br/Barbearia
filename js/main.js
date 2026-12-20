@@ -192,3 +192,8 @@ document.getElementById('confirmar').addEventListener('click', () => {
 const mapa = document.querySelector('.mapa');
 mapa.addEventListener('click', () => mapa.classList.add('ativo'));
 mapa.addEventListener('mouseleave', () => mapa.classList.remove('ativo'));
+
+// Instagram (demonstração, sem perfil real)
+document.getElementById('instagram').addEventListener('click', () => {
+    alert('Demonstração — num site real, este botão abriria o Instagram da barbearia.');
+});
