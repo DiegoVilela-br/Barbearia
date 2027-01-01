@@ -1,0 +1,20 @@
+/* Navalha & Estilo — camada premium (não altera agendamento) */
+:root{--premium-gold:#c9a24b;--premium-dark:#0c0c0e}
+::selection{background:var(--premium-gold);color:#141005}
+html{scroll-behavior:smooth}
+body{letter-spacing:.01em}
+.topo{backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.logo{letter-spacing:.08em;text-transform:uppercase}
+.hero{position:relative}
+.hero h1,.hero h2{letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.secao h2{letter-spacing:-.015em;text-wrap:balance}
+.servico,.avaliacao,.etapa{border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.20);transition:transform .25s ease,box-shadow .25s ease}
+.servico:hover,.avaliacao:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(0,0,0,.30)}
+.preco{color:var(--premium-gold);font-weight:900;font-size:1.12em}
+.btn{border-radius:999px;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.24);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(0,0,0,.30)}
+.opcoes button,.opcoes label{border-radius:14px;transition:transform .18s ease,border-color .18s ease}
+.opcoes button:hover{transform:translateY(-2px)}
+.whatsapp-flutuante{box-shadow:0 16px 38px rgba(0,0,0,.38)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--premium-gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
